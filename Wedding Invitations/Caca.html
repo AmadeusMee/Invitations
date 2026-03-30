@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-snap-type: y mandatory; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff8e1;
+  color: #4b1b0c;
+  overflow-x: hidden;
+}
+
+/* MAHOGANY TEXT */
+.mahogany {
+  color: #4b1b0c;
+  text-shadow: 0 0 6px rgba(75,27,12,0.4);
+}
+
+/* OPENING */
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #fff8e1;
+  overflow: hidden;
+  transition: 1.5s;
+}
+
+#opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("images/rings_on_silk.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+#opening.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.opening-names {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.7em;
+}
+
+/* GLOSSY BUTTON */
+button {
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  color: #fff8e1;
+  background: linear-gradient(145deg,#4b1b0c,#3a1209);
+  box-shadow:
+    0 5px 15px rgba(0,0,0,0.2),
+    inset 0 2px 6px rgba(255,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform: rotate(25deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(100%) rotate(25deg); }
+}
+
+button:hover { transform: scale(1.05); }
+
+/* SECTION */
+.section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+  position: relative;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  background-size: cover;
+  background-position: center;
+}
+
+.section.visible {
+  opacity: 1;
+}
+
+/* BOX */
+.box {
+  width: 85%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(75,27,12,0.05);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  border: 1px solid rgba(75,27,12,0.3);
+  box-shadow: 0 0 25px rgba(75,27,12,0.2);
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: all 1.4s ease;
+}
+
+.box.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* NAMES & TEXT */
+.names {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1em;
+  margin: 10px 0;
+}
+
+.ayat {
+  font-size: 0.95em;
+  line-height: 1.8;
+}
+
+.ayat-arti {
+  font-size: 0.8em;
+  opacity: 0.7;
+  margin-top: 10px;
+}
+
+/* COUNTDOWN */
+.count-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.time {
+  background: rgba(75,27,12,0.1);
+  padding: 10px;
+  border-radius: 10px;
+  min-width: 60px;
+}
+
+/* TOAST */
+.toast {
+  visibility: hidden;
+  min-width: 220px;
+  margin-left: -110px;
+  background-color: #4b1b0c;
+  color: #fff8e1;
+  text-align: center;
+  border-radius: 25px;
+  padding: 12px 20px;
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: 50px;
+  font-size: 0.95em;
+  opacity: 0;
+  transition: opacity 0.5s, bottom 0.5s;
+}
+
+.toast.show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 80px;
+}
+
+.section:first-of-type .mahogany {
+  font-weight: 700;
+}
+
+/* MUSIC CONTROL */
+#musicControl {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  z-index: 999;
+  transition: opacity 0.3s;
+}
+
+#musicControl svg {
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Audio -->
+<audio id="music" src="Music/MZ_FTROML.mp3" loop></audio>
+
+<!-- Music Control -->
+<div id="musicControl">
+  <img id="musicIcon" src="images/audioplayer.png" alt="Music Player" style="width:100%; height:100%; filter: grayscale(100%); transition: filter 0.3s;">
+</div>
+
+<!-- OPENING -->
+<div id="opening">
+  <div>
+    <h2 class="mahogany">The Wedding Of</h2>
+    <h1 class="opening-names mahogany">Hilmi & Ita</h1>
+    <p>Kepada Yth:</p>
+    <div id="guestName" class="mahogany">Caca</div>
+    <br>
+    <button onclick="openInvite()">Buka Undangan</button>
+  </div>
+</div>
+
+<!-- WAKTU (Slide 1) -->
+<section class="section" style="background-image: url('images/BG_4.png');">
+  <div class="box">
+    <p class="mahogany" style="font-size:1.2em; margin-bottom:10px;">
+        Menuju Resepsi Pernikahan 
+    </p>
+    <p class="mahogany">📅 10 April 2026</p>
+    <p class="mahogany">⏰ 19.00 - 21.00 WITA</p>
+
+    <div class="count-box">
+      <div class="time"><span id="d">0</span><br>Hari</div>
+      <div class="time"><span id="h">0</span><br>Jam</div>
+      <div class="time"><span id="m">0</span><br>Menit</div>
+      <div class="time"><span id="s">0</span><br>Detik</div>
+    </div>
+  </div>
+</section>
+
+<!-- AYAT -->
+<section class="section">
+  <div class="box">
+    <div class="mahogany">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+
+    <div class="ayat mahogany">
+      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
+      وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+    </div>
+
+    <div class="ayat-arti">
+      "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan
+      untukmu agar kamu merasa tenteram kepadanya, dan dijadikan-Nya kasih dan sayang."
+    </div>
+
+    <div class="ayat-arti" style="margin-top:5px; text-align:center;">
+      (QS. Ar-Rum: 21)
+    </div>
+  </div>
+</section>
+
+<!-- NAMA -->
+<section class="section">
+  <div class="box">
+    <p>Kami mengundang Anda ke pernikahan:</p>
+
+    <div class="names mahogany">Hilmi Muhammad</div>
+    <div class="ayat-arti">Anak pertama dari Muh. Alim Rauf dan Anita Ekawaty</div>
+
+    <div class="names mahogany" style="margin-top:15px;">Ita Setya Pratiwi</div>
+    <div class="ayat-arti">Anak ketiga dari Syafruddin dan Asmiani AE</div>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section class="section">
+  <div class="box">
+    <p class="mahogany">📍 Balai Kencana </p>
+
+    <iframe 
+      src="https://maps.google.com/maps?q=Balai%20Kencana%20Makassar&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      width="100%" height="200"
+      style="border:0;border-radius:10px;">
+    </iframe>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="section">
+  <div class="box">
+    <p class="mahogany" style="font-size:1.2em; margin-bottom:15px;">
+       Kisah Kami 🤍🌷
+    </p>
+
+    <p class="ayat">
+      Berawal dari perkenalan singkat di tahun 2019,
+      lalu terpisah oleh waktu selama dua tahun.
+      Atas izin Allah, kami dipertemukan kembali di tahun 2021
+      melalui hal yang sederhana.
+    </p>
+
+    <p class="ayat">
+      Seiring waktu, Allah menumbuhkan rasa di hati kami.
+      Hingga pada 29 November 2023,
+      pertemuan itu menjadi langkah menuju ikatan suci.
+    </p>
+
+    <hr style="border:none; height:1px; background:rgba(75,27,12,0.2); margin:15px 0;">
+
+    <p class="ayat">
+      Tanpa rencana dan tanpa awal yang pasti,
+      kisah ini berjalan atas kehendak-Nya.
+      Meski jarak pernah menjadi ujian,
+      rasa itu tetap terjaga.
+    </p>
+
+    <p class="ayat">
+      Hingga pada waktunya,
+      kami dipertemukan kembali dalam satu tujuan,
+      dan melangsungkan lamaran pada 8 November 2025.
+    </p>
+
+    <hr style="border:none; height:1px; background:rgba(75,27,12,0.2); margin:15px 0;">
+
+    <p class="ayat">
+      Bukan karena bertemu lalu berjodoh,
+      melainkan karena berjodohlah kami dipertemukan.
+    </p>
+
+    <p class="ayat">
+      Setelah waktu yang panjang yang Allah jaga,
+      kami mantap melangkah untuk mengikrarkan janji suci pada
+      14 Februari 2026.
+    </p>
+  </div>
+</section>
+
+<!-- WEDDING GIFT -->
+<section class="section no-bg">
+  <div class="box">
+    <p class="mahogany" style="font-size:1.2em; margin-bottom:10px;">
+      🎁 Wedding Gift 🎁
+    </p>
+    <p class="mahogany" style="margin-bottom:10px; font-size:0.95em; line-height:1.5;">
+      Bagi bapak/Ibu/Saudara/i yang ingin mengirimkan hadiah pernikahan dapat melalui virtual account atau e-wallet di bawah ini:
+    </p>
+
+    <div class="mahogany" style="font-weight:bold; font-size:1em; margin-bottom:5px;">
+      Bank BSI (Bank Syariah Indonesia)
+    </div>
+    <button onclick="copyBSI()">Kirim Gift</button>
+
+    <div class="mahogany" style="font-weight:bold; font-size:1em; margin-top:15px; margin-bottom:5px;">
+      DANA
+    </div>
+    <button onclick="copyDANA()">Kirim Gift</button>
+  </div>
+</section>
+
+<!-- PENUTUP -->
+<section class="section" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:40px 20px; background-color:#fff8e1;">
+
+  <div style="
+      background-image: url('images/PIC_1.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      width: 90%;
+      max-width: 450px;
+      aspect-ratio: 1/1.2;
+      border-radius: 15px;
+      overflow: visible;
+      filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
+  "></div>
+
+  <p style="
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95em;
+      line-height: 1.6;
+      text-align: center;
+      color: #4b1b0c;
+      max-width: 500px;
+  ">
+    Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
+  </p>
+
+  <div style="font-family: 'Playfair Display', serif; font-size:1em; line-height:1.6; text-align:center;">
+    Kami yang berbahagia,<br>
+    <span class="mahogany" style="font-weight:bold; font-size:1.5em;">Hilmi & Ita</span>
+  </div>
+
+</section>
+
+<!-- WEDDING WISH / COMMENT SECTION -->
+<section class="section" style="background-color:#fff8e1;">
+  <div class="box">
+    <p class="mahogany" style="font-size:1.2em; margin-bottom:15px;">
+      💌 Wedding Wish
+    </p>
+
+    <!-- Name input -->
+    <input type="text" id="wishName" placeholder="Nama Anda" 
+           style="width: 100%; padding:10px; border-radius:10px; border:1px solid rgba(75,27,12,0.3); margin-bottom:10px;">
+
+    <!-- Ucapan input -->
+    <textarea id="wishText" placeholder="Ucapan Anda" rows="3"
+           style="width: 100%; padding:10px; border-radius:10px; border:1px solid rgba(75,27,12,0.3); margin-bottom:10px;"></textarea>
+
+    <button onclick="postWish()" style="width:100%; padding:12px; border-radius:10px; background:#4b1b0c; color:#fff8e1; font-weight:bold;">
+      Kirim
+    </button>
+
+    <p style="margin-top:15px; font-size:0.9em; opacity:0.7;">
+      <span id="wishCount">0</span> Wishes
+    </p>
+
+    <!-- List of wishes -->
+    <div id="wishesList" style="margin-top:10px; display:flex; flex-direction:column; gap:12px; max-height:300px; overflow-y:auto;"></div>
+  </div>
+</section>
+
+<!-- Toast -->
+<div id="toast" class="toast">Teks berhasil disalin!</div>
+
+<script>
+// OBSERVERS
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add("show");
+    } else {
+      e.target.classList.remove("show");
+    }
+  });
+});
+document.querySelectorAll(".box").forEach(el => observer.observe(el));
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    } else {
+      entry.target.classList.remove("visible");
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll(".section").forEach(sec => sectionObserver.observe(sec));
+
+// AUTOMATIC ALTERNATE BACKGROUND
+document.querySelectorAll(".section").forEach((sec, i) => {
+  if(i === 0) return;
+  const bg = i % 2 === 0 ? "images/BG_1.jpeg" : "images/BG_2.jpeg";
+  sec.style.backgroundImage = `url(${bg})`;
+});
+
+// OPENING + MUSIC CONTROL
+const music = document.getElementById("music");
+const musicControl = document.getElementById("musicControl");
+const playShape = document.getElementById("playShape");
+const pauseShape = document.getElementById("pauseShape");
+const musicIcon = document.getElementById("musicIcon");
+
+let isPlaying = false;
+let isMuted = false;
+
+function togglePlayPause() {
+    if (!isPlaying) {
+        music.play().catch(()=>{});
+        musicIcon.style.filter = "grayscale(0%)"; // colorful
+        isPlaying = true;
+    } else {
+        music.pause();
+        musicIcon.style.filter = "grayscale(100%)"; // gray
+        isPlaying = false;
+    }
+}
+
+
+function toggleMute() {
+    isMuted = !isMuted;
+    music.muted = isMuted;
+    musicIcon.style.filter = isMuted ? "grayscale(100%)" : "grayscale(0%)";
+}
+
+musicControl.addEventListener("click", togglePlayPause);
+musicControl.addEventListener("contextmenu", e => {
+    e.preventDefault();
+    toggleMute();
+});
+
+function openInvite(){
+  document.getElementById("opening").classList.add("hide");
+  music.play().catch(()=>{});
+  musicIcon.style.filter = "grayscale(0%)"; // colorful
+  isPlaying = true;
+}
+
+// Countdown
+const target = new Date("Apr 10, 2026 19:00:00").getTime();
+setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = target - now;
+  if(diff < 0) return;
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff/(1000*60*60))%24);
+  const minutes = Math.floor((diff/(1000*60))%60);
+  const seconds = Math.floor((diff/1000)%60);
+  d.innerText = days;
+  h.innerText = hours;
+  m.innerText = minutes;
+  s.innerText = seconds;
+},1000);
+
+// Toast helper
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.classList.add("show");
+  setTimeout(()=>{ toast.classList.remove("show"); }, 2000);
+}
+
+// Copy functions
+function copyBSI() {
+  const bsiInfo = "7190078005";
+  navigator.clipboard.writeText(bsiInfo).then(() => showToast("Nomor BSI berhasil disalin!"));
+}
+function copyDANA() {
+  const danaInfo = "0895385244388";
+  navigator.clipboard.writeText(danaInfo).then(() => showToast("Nomor DANA berhasil disalin!"));
+}
+</script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+  // Your Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyAmtYVI9onGFeN18PwlHbe0q0K9eudZX5g",
+    authDomain: "flood-detector-fdd35.firebaseapp.com",
+    databaseURL: "https://flood-detector-fdd35-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "flood-detector-fdd35",
+    storageBucket: "flood-detector-fdd35.firebasestorage.app",
+    messagingSenderId: "144351055092",
+    appId: "1:144351055092:web:69e7ec61e7a4dd00d8a2a1"
+  };
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const wishName = document.getElementById("wishName");
+const wishText = document.getElementById("wishText");
+const wishesList = document.getElementById("wishesList");
+const wishCount = document.getElementById("wishCount");
+
+const wishesRef = db.ref("wedding-wishes");
+
+// Function to post a new wish
+function postWish() {
+  const name = wishName.value.trim();
+  const text = wishText.value.trim();
+  if(!name || !text) return alert("Nama dan ucapan wajib diisi!");
+
+  wishesRef.push({ name, text }).then(() => {
+    wishName.value = "";
+    wishText.value = "";
+  });
+}
+
+// Function to display wishes live
+wishesRef.on("value", (snapshot) => {
+  wishesList.innerHTML = ""; // clear list first
+  const data = snapshot.val();
+  if(!data) {
+    wishCount.innerText = 0;
+    return;
+  }
+
+  const entries = Object.entries(data);
+  wishCount.innerText = entries.length;
+
+  entries.forEach(([key, wish]) => {
+    const div = document.createElement("div");
+    div.style.padding = "8px 12px";
+    div.style.border = "1px solid rgba(75,27,12,0.2)";
+    div.style.borderRadius = "8px";
+    div.style.background = "rgba(75,27,12,0.05)";
+    div.innerHTML = `<strong>${wish.name}</strong>: ${wish.text}`;
+    wishesList.appendChild(div);
+  });
+
+  // Scroll to bottom so newest wish is visible
+  wishesList.scrollTop = wishesList.scrollHeight;
+});
+</script>
+
+</body>
+</html>
